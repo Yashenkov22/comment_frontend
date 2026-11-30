@@ -1,0 +1,40 @@
+.seg {
+  display: inline-flex;
+  background: var(--s1);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  padding: 2px;
+}
+
+.opt {
+  background: transparent;
+  border: 0;
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
+  color: var(--t3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.opt:hover:not(:disabled):not(.on) {
+  color: var(--t2);
+}
+.opt.on {
+  background: var(--s3);
+  color: var(--t);
+}
+.opt:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fill {
+  display: flex;
+  width: 100%;
+}
+.fill .opt {
+  flex: 1;
+  text-align: center;
+}

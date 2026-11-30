@@ -1,0 +1,22 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.head h1 {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}

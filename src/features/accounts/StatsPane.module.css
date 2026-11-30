@@ -1,0 +1,87 @@
+.pane {
+  animation: appear 0.25s ease;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.note {
+  color: var(--t3);
+}
+
+.two {
+  display: grid;
+  /* minmax(0,…) обязателен: иначе таблица ключей раздувает свою колонку
+     по min-content и съедает место у воронки */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+@media (max-width: 1240px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.daily {
+  margin-top: 14px;
+}
+
+.word {
+  color: var(--acc);
+  font-weight: 500;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--redbg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  color: var(--red);
+}
+
+.skeleton {
+  height: 96px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--s1) 25%, var(--s2) 50%, var(--s1) 75%);
+  background-size: 300% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.dim {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.empty {
+  color: var(--t4);
+  padding: 8px 0;
+}
+
+/* выключенный ключ — он есть, но не ловит */
+.off {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.deleted {
+  color: var(--t4);
+  font-style: italic;
+}

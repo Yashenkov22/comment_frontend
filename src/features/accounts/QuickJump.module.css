@@ -1,0 +1,74 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #05050899;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+}
+
+.box {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  background: #15151c;
+  border: 1px solid var(--acc2);
+  border-radius: var(--r-xl);
+  padding: 10px;
+  box-shadow: 0 20px 60px #000c;
+}
+.box input {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--r);
+  color: var(--t2);
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+}
+.row:hover,
+.row.on {
+  background: var(--accbg);
+  color: var(--t);
+}
+
+.id {
+  font-weight: 700;
+  color: var(--t);
+  letter-spacing: 0.04em;
+}
+.group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--t4);
+  font-size: 11px;
+}
+
+.hint {
+  color: var(--t4);
+  font-size: 10px;
+  padding: 6px 10px 2px;
+}
+.empty {
+  padding: 12px 10px;
+  color: var(--t4);
+}
+
+mark {
+  background: var(--acc2);
+  color: #fff;
+  border-radius: 2px;
+}

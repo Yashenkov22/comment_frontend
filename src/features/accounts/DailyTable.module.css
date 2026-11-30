@@ -1,0 +1,33 @@
+.wrap {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.wrap th {
+  position: sticky;
+  top: 0;
+  background: var(--s1);
+  z-index: 1;
+}
+
+.day {
+  color: var(--t);
+  white-space: nowrap;
+}
+.day span {
+  color: var(--t4);
+  margin-left: 6px;
+}
+
+.total td {
+  border-top: 1px solid var(--line2);
+  color: var(--t);
+  font-weight: 500;
+  background: #15141f;
+  position: sticky;
+  bottom: 0;
+}
+
+.dead td {
+  color: var(--t4);
+}

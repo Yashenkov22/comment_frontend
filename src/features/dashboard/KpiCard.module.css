@@ -1,0 +1,68 @@
+.kpi {
+  padding: 14px;
+}
+
+.l {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--t3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.v {
+  font-family: var(--disp);
+  font-size: 24px;
+  margin: 8px 0 4px;
+  line-height: 1.1;
+}
+.danger {
+  color: var(--red);
+}
+
+.d {
+  font-size: 11px;
+  color: var(--t3);
+}
+.up {
+  color: var(--green);
+}
+.dn {
+  color: var(--red);
+}
+.nt {
+  color: var(--t3);
+}
+.to {
+  color: var(--t4);
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--t3);
+  margin-top: 2px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1180px) {
+  .grid,
+  .grid5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .grid,
+  .grid5 {
+    grid-template-columns: 1fr;
+  }
+}

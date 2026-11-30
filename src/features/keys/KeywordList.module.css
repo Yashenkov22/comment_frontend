@@ -1,0 +1,84 @@
+.list {
+  position: sticky;
+  top: 0;
+}
+
+.items {
+  padding: 8px 0 0;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 2px solid transparent;
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border-bottom: 1px solid var(--row-line);
+}
+.item:hover {
+  background: var(--row-hover);
+}
+.item.on {
+  background: var(--accbg);
+  border-left-color: var(--acc);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  color: var(--acc);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.item.off .name {
+  color: var(--t3);
+}
+
+.toggle {
+  margin-left: auto;
+}
+
+.desc {
+  color: var(--t3);
+  font-size: 11px;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copied {
+  color: var(--t4);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--t3);
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.add:hover {
+  color: var(--acc);
+}
+
+.empty {
+  padding: 14px 12px;
+  color: var(--t4);
+}

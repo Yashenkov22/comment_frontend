@@ -1,0 +1,62 @@
+/*
+ * Дизайн-токены. Перенесены из концепта design-reference/.
+ * Любые цвета/отступы в компонентах берутся отсюда, хардкод не используем.
+ */
+:root {
+  /* фоны и поверхности */
+  --bg: #0b0b0e;
+  --bg2: #0f0f13;
+  --s1: #131318;
+  --s2: #18181f;
+  --s3: #1f1f28;
+  --line: #24242e;
+  --line2: #2e2e3a;
+  --row-hover: #16161d;
+  --row-line: #1b1b23;
+
+  /* текст по убыванию контраста */
+  --t: #e9e9f0;
+  --t2: #a3a3b2;
+  --t3: #6c6c7c;
+  --t4: #464654;
+
+  /* акцент */
+  --acc: #8b7bff;
+  --acc2: #5b4fd6;
+  --accbg: #1d1a33;
+
+  /* статусы */
+  --green: #3ddc97;
+  --greenbg: #0f2a20;
+  --green-line: #1f6d4c;
+  --blue: #5aa2ff;
+  --bluebg: #10203a;
+  --blue-line: #2a4f86;
+  --yel: #f2b84b;
+  --yelbg: #2c2210;
+  --yel-line: #7a5a1d;
+  --red: #ff5d6c;
+  --redbg: #2e1217;
+  --red-line: #7d2a33;
+
+  /* типографика */
+  --disp: 'Krona One', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs: 12px;
+  --lh: 1.5;
+
+  /* геометрия */
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+
+  /* каркас приложения */
+  --topbar-h: 44px;
+  --sidebar-w: 190px;
+
+  /* прочее */
+  --shadow-pop: 0 12px 30px #000a;
+  --shadow-tip: 0 10px 30px #000a;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,51 @@
+services:
+  # Разработка: npm run dev внутри контейнера, HMR на хост.
+  #   docker compose up web
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '5173:5173'
+    volumes:
+      - .:/app
+      # node_modules живут в контейнере: у хоста нет Node и бинарники там другой платформы
+      - node_modules:/app/node_modules
+    networks:
+     - autosender_comments_comment_network
+    # Все значения — в .env рядом с этим файлом, см. .env.example.
+    env_file:
+      - .env
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
+
+  # Прод-сборка под nginx:
+  #   docker compose --profile prod up -d --build prod
+  # Статику раздаёт nginx, он же проксирует /api на бэкенд.
+  prod:
+    build:
+      context: .
+      target: prod
+    # ports:
+    #   # Проброс читается самим compose, тоже из .env
+    #   - '${PROD_PORT}:80'
+    ports:
+      - '5173:5173'
+    networks:
+      - autosender_comments_comment_network
+    env_file:
+      - .env
+    profiles: ['prod']
+    restart: unless-stopped
+
+networks:
+  # Сеть создаёт compose бэкенда, поэтому в её имени префикс его проекта.
+  # Сверить: docker network ls. Если имя поменяется — правится здесь:
+  # в .env её нет, потому что подставлять имя внешней сети переменной
+  # означает падение всего стека при опечатке, а не одного запроса.
+  autosender_comments_comment_network:
+    external: true
+
+volumes:
+  node_modules:

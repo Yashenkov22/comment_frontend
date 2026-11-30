@@ -1,0 +1,54 @@
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--t3);
+  font-size: 9.5px;
+  line-height: 1;
+  cursor: help;
+  flex: none;
+  vertical-align: middle;
+  letter-spacing: 0;
+  padding: 0;
+  transition:
+    color 0.12s,
+    border-color 0.12s;
+}
+.mark:hover,
+.mark[data-open='true'] {
+  color: var(--acc);
+  border-color: var(--acc2);
+}
+
+.tip {
+  position: fixed;
+  z-index: 100;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: #1a1a24;
+  border: 1px solid var(--acc2);
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: var(--t);
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+  box-shadow: var(--shadow-tip);
+  pointer-events: none;
+  animation: tipIn 0.12s var(--ease);
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}

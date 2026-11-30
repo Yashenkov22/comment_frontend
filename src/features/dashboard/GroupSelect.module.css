@@ -1,0 +1,70 @@
+.wrap {
+  position: relative;
+}
+
+.btn {
+  background: var(--s1);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  padding: 4px 10px;
+  color: var(--t);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: var(--t4);
+}
+.btn small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--t3);
+}
+.btn i {
+  color: var(--t4);
+  font-style: normal;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  z-index: 30;
+  min-width: 250px;
+  background: #17171f;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-lg);
+  padding: 4px;
+  box-shadow: var(--shadow-pop);
+  animation: appear 0.12s ease;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: var(--t2);
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+.item:hover {
+  background: var(--s3);
+  color: var(--t);
+}
+.item.on {
+  color: var(--t);
+  background: var(--accbg);
+}
+.item .n {
+  margin-left: auto;
+  color: var(--t4);
+  font-size: 10px;
+}

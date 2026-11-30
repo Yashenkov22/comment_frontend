@@ -1,0 +1,42 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--t4);
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--row-line);
+  color: var(--t2);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table td b {
+  color: var(--t);
+  font-weight: 500;
+}
+
+/* .r ставится из разметки как обычный класс, поэтому :global */
+.table th:global(.r),
+.table td:global(.r) {
+  text-align: right;
+}
+
+.wrap {
+  overflow-x: auto;
+}

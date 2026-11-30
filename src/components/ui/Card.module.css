@@ -1,0 +1,25 @@
+.card {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.head {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--t3);
+  font-weight: 500;
+  padding: 12px 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.body {
+  padding: 12px 14px 14px;
+}
+
+.flush {
+  padding: 0;
+}

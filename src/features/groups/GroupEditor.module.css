@@ -1,0 +1,196 @@
+.editor {
+  position: sticky;
+  top: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--t3);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  text-transform: uppercase;
+}
+
+.nameRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.nameRow input {
+  flex: 1;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  padding: 0;
+}
+.swatch.on {
+  border-color: #fff;
+}
+.swatch:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- состав группы ---------- */
+
+.members {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg2);
+}
+
+.member {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--row-line);
+}
+.member:last-child {
+  border-bottom: 0;
+}
+.member .nick {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--t2);
+}
+.member .keys {
+  color: var(--t4);
+  font-size: 11px;
+}
+.member.arc .nick {
+  opacity: 0.55;
+}
+
+.remove {
+  background: none;
+  border: 0;
+  color: var(--t4);
+  cursor: pointer;
+  padding: 0 2px;
+}
+.remove:hover {
+  color: var(--red);
+}
+.remove:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.empty {
+  padding: 12px 10px;
+  color: var(--t4);
+}
+
+/* ---------- добавление ---------- */
+
+.picker {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg2);
+  max-height: 220px;
+  overflow: auto;
+  margin-top: 6px;
+}
+
+.candidate {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--row-line);
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.candidate:last-child {
+  border-bottom: 0;
+}
+.candidate:hover {
+  background: var(--row-hover);
+}
+.candidate.on {
+  background: var(--accbg);
+}
+.check {
+  color: var(--acc);
+}
+.group {
+  color: var(--t4);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.danger {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.confirm {
+  color: var(--red);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.alert {
+  background: var(--redbg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r);
+  padding: 8px 10px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.note {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+}

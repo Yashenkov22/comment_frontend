@@ -1,0 +1,14 @@
+.dl {
+  font-size: 10px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.up {
+  color: var(--green);
+}
+.dn {
+  color: var(--red);
+}
+.nt {
+  color: var(--t4);
+}

@@ -1,0 +1,40 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prefix {
+  position: relative;
+}
+.prefix input {
+  padding-left: 22px;
+}
+.at {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  color: var(--t4);
+  pointer-events: none;
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--redbg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r);
+  padding: 8px 10px;
+  color: var(--red);
+}
+
+.hint {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.taken {
+  color: var(--t4);
+}

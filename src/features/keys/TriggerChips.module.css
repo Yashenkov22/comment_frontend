@@ -1,0 +1,61 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accbg);
+  border: 1px solid var(--acc2);
+  border-radius: var(--r-sm);
+  padding: 3px 6px 3px 8px;
+  color: var(--acc);
+}
+
+.remove {
+  background: none;
+  border: 0;
+  color: var(--t3);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1;
+}
+.remove:hover {
+  color: var(--red);
+}
+.remove:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px dashed var(--line2);
+  border-radius: var(--r-sm);
+  padding: 3px 8px;
+  color: var(--t3);
+  cursor: pointer;
+  font: inherit;
+}
+.ghost:hover {
+  color: var(--acc);
+  border-color: var(--acc2);
+}
+
+.input {
+  background: var(--bg2);
+  border: 1px solid var(--acc2);
+  border-radius: var(--r-sm);
+  padding: 3px 8px;
+  color: var(--t);
+  font: inherit;
+  width: 130px;
+}
+.input:focus {
+  outline: none;
+}

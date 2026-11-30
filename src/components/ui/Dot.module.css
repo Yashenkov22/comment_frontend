@@ -1,0 +1,36 @@
+/* Круглая точка статуса (как .dot/.sd в концепте) */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+.glow {
+  box-shadow: 0 0 8px currentColor;
+}
+.ok {
+  background: var(--green);
+  color: var(--green);
+}
+.warning {
+  background: var(--yel);
+  color: var(--yel);
+}
+.error {
+  background: var(--red);
+  color: var(--red);
+}
+.archived {
+  background: var(--t4);
+  color: var(--t4);
+}
+
+/* Квадратная метка группы (как .gdot) */
+.square {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}

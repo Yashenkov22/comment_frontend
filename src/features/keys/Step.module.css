@@ -1,0 +1,65 @@
+.chain {
+  display: flex;
+  flex-direction: column;
+  /* шире читать неудобно: строки ответов расползаются на весь экран */
+  max-width: 780px;
+}
+
+.step {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.num {
+  font-family: var(--disp);
+  font-size: 11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accbg);
+  color: var(--acc);
+  border: 1px solid var(--acc2);
+  flex: none;
+}
+
+.title {
+  color: var(--t);
+  font-weight: 500;
+}
+
+.body {
+  padding: 12px 14px 14px;
+}
+
+/* Соединитель между шагами: линия и подпись идут парой по центру,
+   иначе на широкой колонке подпись уезжает от линии и висит сама по себе. */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 26px;
+}
+.line {
+  width: 2px;
+  align-self: stretch;
+  background: linear-gradient(var(--acc2), var(--line2));
+  flex: none;
+}
+.linkLabel {
+  font-size: 10px;
+  color: var(--t4);
+  white-space: nowrap;
+}

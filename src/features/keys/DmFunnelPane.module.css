@@ -1,0 +1,124 @@
+.pane {
+  animation: appear 0.25s ease;
+  max-width: 780px;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--yelbg);
+  border: 1px solid var(--yel-line);
+  border-radius: var(--r);
+  padding: 9px 11px;
+  color: var(--yel);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--t3);
+}
+
+.chip {
+  background: var(--s2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  padding: 3px 8px;
+  color: var(--t);
+}
+.chip.accent {
+  border-color: var(--acc2);
+  color: var(--acc);
+  background: var(--accbg);
+}
+
+.gap {
+  width: 16px;
+}
+
+/* ---------- ветки ---------- */
+
+.branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+@media (max-width: 1000px) {
+  .branches {
+    grid-template-columns: 1fr;
+  }
+}
+
+.branch {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg2);
+}
+
+.bhead {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--t);
+  flex-wrap: wrap;
+}
+
+.bbody {
+  padding: 10px 11px;
+}
+
+.silent {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg2);
+  padding: 10px 11px;
+  color: var(--t3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+
+.words {
+  color: var(--t4);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--redbg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  color: var(--red);
+}
+
+.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--yelbg);
+  border: 1px solid var(--yel-line);
+  border-radius: var(--r);
+  padding: 8px 10px;
+  color: var(--yel);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.readonly {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 10px;
+}

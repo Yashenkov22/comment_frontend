@@ -1,0 +1,106 @@
+.pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  animation: appear 0.25s ease;
+  max-width: 920px;
+}
+@media (max-width: 1100px) {
+  .pane {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--row-line);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row.stacked {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.label {
+  color: var(--t3);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.value {
+  color: var(--t);
+  overflow-wrap: anywhere;
+}
+.muted {
+  color: var(--t3);
+}
+
+.edit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.edit input {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--redbg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r);
+  padding: 9px 11px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.saved {
+  color: var(--green);
+  font-size: 11px;
+}
+
+.hintText {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--yelbg);
+  border: 1px solid var(--yel-line);
+  border-radius: var(--r);
+  padding: 8px 10px;
+  color: var(--yel);
+  margin-top: 12px;
+  line-height: 1.5;
+}

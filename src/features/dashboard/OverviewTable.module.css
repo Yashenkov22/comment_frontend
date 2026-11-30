@@ -1,0 +1,76 @@
+.groupRow td {
+  background: #15141f;
+  cursor: pointer;
+}
+.groupRow:hover td {
+  background: #1a1926;
+}
+.groupRow td b {
+  color: var(--t);
+}
+
+.caret {
+  display: inline-block;
+  width: 12px;
+  color: var(--t3);
+  transition: transform 0.15s;
+}
+.open .caret {
+  transform: rotate(90deg);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.go {
+  color: var(--t4);
+  font-size: 10px;
+  margin-left: 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.groupRow:hover .go {
+  color: var(--acc);
+}
+.go:hover {
+  color: var(--acc);
+  text-decoration: underline;
+}
+
+.accRow td {
+  cursor: pointer;
+}
+.accRow:hover td {
+  background: var(--row-hover);
+}
+.child td:first-child {
+  padding-left: 30px;
+}
+.archived td {
+  opacity: 0.6;
+}
+
+.handle {
+  color: var(--t);
+}
+
+/* произвольное имя аккаунта, если оно задано */
+.viewName {
+  color: var(--t3);
+  margin-left: 8px;
+}
+
+.empty {
+  padding: 18px 8px;
+  color: var(--t4);
+}
+
+.dim {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
