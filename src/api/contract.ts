@@ -14,6 +14,7 @@ import type {
   Keyword,
   KeywordTemplate,
   ReplyKind,
+  UpdateFunnelInput,
   ReplyVariants,
   UpdateKeywordInput,
   GroupSummary,
@@ -79,6 +80,8 @@ export interface Api {
   funnel: {
     /** Воронка со всеми ключами: один запрос на всю подвкладку. */
     get(accountId: string): Promise<Funnel>
+    /** Ссылка по умолчанию для {link}. Ответ — вся воронка. */
+    update(accountId: string, patch: UpdateFunnelInput): Promise<Funnel>
     createKeyword(accountId: string, input: CreateKeywordInput): Promise<Keyword>
     /** Копия ключа другого аккаунта в воронку этого. */
     copyKeyword(accountId: string, sourceKeywordId: string): Promise<Keyword>

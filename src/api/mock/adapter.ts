@@ -361,6 +361,14 @@ export const mockApi: Api = {
       return { ...funnel, keywords: funnel.keywords.map((k) => ({ ...k })) }
     },
 
+    async update(accountId, patch): Promise<Funnel> {
+      await latency(250)
+      const funnel = funnelOf(accountId)
+      // Пустая строка — это отсутствие ссылки, а не ссылка из пустоты.
+      if (patch.link !== undefined) funnel.link = patch.link?.trim() || null
+      return { ...funnel, keywords: funnel.keywords.map((k) => ({ ...k })) }
+    },
+
     async createKeyword(accountId, input: CreateKeywordInput): Promise<Keyword> {
       await latency(350)
       const funnel = funnelOf(accountId)
@@ -413,6 +421,7 @@ export const mockApi: Api = {
       if (patch.triggers !== undefined) keyword.triggers = patch.triggers
       if (patch.matchMode !== undefined) keyword.matchMode = patch.matchMode
       if (patch.isActive !== undefined) keyword.isActive = patch.isActive
+      if (patch.link !== undefined) keyword.link = patch.link?.trim() || null
 
       return { ...keyword }
     },

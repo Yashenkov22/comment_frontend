@@ -30,3 +30,14 @@
   color: var(--t3);
   background: #0f0f1366;
 }
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.linkCard {
+  max-width: 780px;
+}

@@ -3,19 +3,6 @@
   max-width: 780px;
 }
 
-.banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  background: var(--yelbg);
-  border: 1px solid var(--yel-line);
-  border-radius: var(--r);
-  padding: 9px 11px;
-  color: var(--yel);
-  margin-bottom: 14px;
-  line-height: 1.5;
-}
-
 .route {
   display: flex;
   align-items: center;

@@ -1,0 +1,22 @@
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.row input {
+  flex: 1;
+}
+
+.saved {
+  color: var(--green);
+  font-size: 11px;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 6px;
+}

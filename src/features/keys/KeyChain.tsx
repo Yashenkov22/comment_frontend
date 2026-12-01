@@ -3,6 +3,7 @@ import { Badge, Hint, Segmented } from '@/components/ui'
 import { Chain, Step, StepLink } from './Step'
 import { TriggerChips } from './TriggerChips'
 import { Replies } from './Replies'
+import { LinkField } from './LinkField'
 import { matchOptionsFor } from './matchModes'
 import type { Funnel, Keyword, ReplyKind, UpdateKeywordInput } from '@/types'
 
@@ -25,6 +26,10 @@ export interface KeyChainProps {
  * в базе лежат на воронке, то есть одни и те же для всех его ключей.
  * Это важно показать, иначе правка выглядела бы как правка одного ключа.
  */
+/** Есть ли {link} в текстах, которые уходят по этому ключу. */
+const usesLink = (block: { variants: Array<{ text: string }> }) =>
+  block.variants.some((v) => v.text.includes('{link}'))
+
 export function KeyChain({
   funnel,
   keyword,
@@ -35,6 +40,11 @@ export function KeyChain({
   saving,
   error,
 }: KeyChainProps) {
+  const linkMissing =
+    !keyword.link &&
+    !funnel.link &&
+    (usesLink(funnel.commentReplies) || usesLink(funnel.dmReplies))
+
   return (
     <div>
       {!funnel.isActive && (
@@ -45,6 +55,13 @@ export function KeyChain({
 
       {!keyword.isActive && (
         <div className={s.off}>Ключ выключен — бот на него не реагирует.</div>
+      )}
+
+      {linkMissing && (
+        <div className={s.off}>
+          В ответах есть {'{link}'}, но ссылки нет ни у ключа, ни у воронки —
+          такие варианты бот пропустит.
+        </div>
       )}
 
       {error && (
@@ -68,6 +85,24 @@ export function KeyChain({
               values={keyword.triggers}
               disabled={saving}
               onChange={(triggers) => onPatch({ triggers })}
+            />
+          </div>
+
+          <div className={s.field}>
+            <span className={s.label}>
+              Ссылка ключа
+              <Hint text="Подставляется в {link} в ответах этого ключа. Пусто — берётся ссылка воронки." />
+            </span>
+            <LinkField
+              value={keyword.link}
+              placeholder={funnel.link ?? 'https://go.site/knees'}
+              disabled={saving}
+              note={
+                funnel.link
+                  ? `Пусто — подставится ссылка воронки: ${funnel.link}`
+                  : 'Пусто — подставилась бы ссылка воронки, но у неё её нет.'
+              }
+              onSave={(link) => onPatch({ link })}
             />
           </div>
 

@@ -50,7 +50,8 @@ import { browserTimeZone, periodCode } from '@/lib/period'
  *   GET  /api/utils/folders
  *   GET  /api/utils/folder_profiles ?folder_id
  *
- *   GET  /api/accounts/{id}/funnel
+ *   GET   /api/accounts/{id}/funnel
+ *   PATCH /api/accounts/{id}/funnel          { link }
  *   POST /api/accounts/{id}/keywords        { name, description, triggers, match_mode }
  *   POST /api/accounts/{id}/keywords/copy   { source_keyword_id }
  *   PATCH /api/keywords/{id}                { is_active?, triggers?, match_mode?, name?, description? }
@@ -250,6 +251,15 @@ export const httpApi: Api = {
       )
     },
 
+    async update(accountId, patch): Promise<Funnel> {
+      return toFunnel(
+        await request<ApiFunnel>(`/accounts/${encodeURIComponent(accountId)}/funnel`, {
+          method: 'PATCH',
+          body: { link: patch.link ?? null },
+        }),
+      )
+    },
+
     async createKeyword(accountId, input): Promise<Keyword> {
       return toKeyword(
         await request<ApiKeyword>(`/accounts/${encodeURIComponent(accountId)}/keywords`, {
@@ -281,6 +291,7 @@ export const httpApi: Api = {
       if (patch.triggers !== undefined) body.triggers = patch.triggers
       if (patch.matchMode !== undefined) body.match_mode = patch.matchMode
       if (patch.isActive !== undefined) body.is_active = patch.isActive
+      if (patch.link !== undefined) body.link = patch.link
 
       return toKeyword(
         await request<ApiKeyword>(`/keywords/${encodeURIComponent(keywordId)}`, {

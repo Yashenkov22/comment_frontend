@@ -57,10 +57,6 @@ export function DmFunnelPane({ accountId }: { accountId: string }) {
 
   return (
     <div className={s.pane}>
-      <div className={s.banner}>
-        Бот пока не отправляет эти ответы — настройки сохраняются на будущее.
-      </div>
-
       {!funnel.greetingAvailable && (
         <div className={s.warn}>
           Бэкенд ещё не отдаёт блоки приветствия, поэтому правка недоступна.
@@ -76,6 +72,7 @@ export function DmFunnelPane({ accountId }: { accountId: string }) {
         <div className={s.warn}>
           У воронки не задана ссылка, а в ответе на «да» есть {'{link}'}. Ключа
           в этой воронке нет, подставлять нечего — такой вариант бот пропустит.
+          Ссылка задаётся на подвкладке «Ключи», карточкой над цепочкой.
         </div>
       )}
 

@@ -4,6 +4,8 @@ import { Button, Loading } from '@/components/ui'
 import { KeywordList } from './KeywordList'
 import { KeyChain } from './KeyChain'
 import { AddKeywordDialog } from './AddKeywordDialog'
+import { LinkField } from './LinkField'
+import { Card, CardBody, CardHead, Hint } from '@/components/ui'
 import { applyReplies } from './replyBlocks'
 import { useRequest } from '@/lib/useRequest'
 import { api, errorText } from '@/api'
@@ -32,6 +34,23 @@ export function KeysPane({ accountId }: { accountId: string }) {
   const funnel = local ?? data
   const keywords = funnel?.keywords ?? []
   const selected = keywords.find((k) => k.id === selectedId) ?? keywords[0] ?? null
+
+  /** Ссылка воронки общая, поэтому правится отдельно от ключа. */
+  const patchFunnel = useCallback(
+    async (link: string | null) => {
+      setBusyId('funnel')
+      setActionError(null)
+      try {
+        await api.funnel.update(accountId, { link })
+        reload()
+      } catch (e) {
+        setActionError(errorText(e))
+      } finally {
+        setBusyId(null)
+      }
+    },
+    [accountId, reload],
+  )
 
   const patchKeyword = useCallback(
     async (keyword: Keyword, patch: UpdateKeywordInput) => {
@@ -80,7 +99,24 @@ export function KeysPane({ accountId }: { accountId: string }) {
         onAdd={() => setAddOpen(true)}
       />
 
-      {selected ? (
+      <div className={s.right}>
+        <Card className={s.linkCard}>
+          <CardHead>
+            Ссылка по умолчанию
+            <Hint text="Подставляется в {link}, если у ключа нет своей. Она же используется в «Воронке директа» — там ключа нет, и взять ссылку больше неоткуда." />
+          </CardHead>
+          <CardBody>
+            <LinkField
+              value={funnel.link}
+              placeholder="https://go.site/guide"
+              disabled={busyId === 'funnel'}
+              note="Пустое поле — ссылки нет: варианты ответов с {link} бот пропустит."
+              onSave={(link) => void patchFunnel(link)}
+            />
+          </CardBody>
+        </Card>
+
+        {selected ? (
         <KeyChain
           funnel={funnel}
           keyword={selected}
@@ -97,11 +133,12 @@ export function KeysPane({ accountId }: { accountId: string }) {
             replyAction(kind, () => api.funnel.deleteReply(accountId, kind, id))
           }
         />
-      ) : (
-        <div className={s.empty}>
-          У аккаунта пока нет ключей. Добавьте первый — пустой или копией с другого аккаунта.
-        </div>
-      )}
+        ) : (
+          <div className={s.empty}>
+            У аккаунта пока нет ключей. Добавьте первый — пустой или копией с другого аккаунта.
+          </div>
+        )}
+      </div>
 
       {addOpen && (
         <AddKeywordDialog

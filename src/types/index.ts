@@ -342,4 +342,11 @@ export interface UpdateKeywordInput {
   triggers?: string[]
   matchMode?: KeywordMatch
   isActive?: boolean
+  /** null — убрать свою ссылку и вернуться к ссылке воронки. */
+  link?: string | null
+}
+
+/** Пока правится только ссылка по умолчанию. */
+export interface UpdateFunnelInput {
+  link?: string | null
 }
