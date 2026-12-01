@@ -1,19 +1,23 @@
 services:
   # Разработка: npm run dev внутри контейнера, HMR на хост.
   #   docker compose up web
+  # На сервер не ставится: dev-сервер отдаёт исходники отдельными файлами,
+  # это сотни запросов вместо трёх у прод-сборки.
   web:
     build:
       context: .
       target: dev
     ports:
-      - '5173:5173'
+      # Порт тот же, что у prod, поэтому одновременно они не поднимутся —
+      # это и нужно: на машине работает либо dev, либо prod.
+      - '${DEV_PORT}:5173'
     volumes:
       - .:/app
       # node_modules живут в контейнере: у хоста нет Node и бинарники там другой платформы
       - node_modules:/app/node_modules
     networks:
      - autosender_comments_comment_network
-    # Все значения — в .env рядом с этим файлом, см. .env.example.
+    # Все значения — в .env рядом с этим файлом, шаблон в .env.example.
     env_file:
       - .env
     extra_hosts:
@@ -27,11 +31,10 @@ services:
     build:
       context: .
       target: prod
-    # ports:
-    #   # Проброс читается самим compose, тоже из .env
-    #   - '${PROD_PORT}:80'
     ports:
-      - '5173:5173'
+      # Снаружи порт из .env, внутри всегда 80: столько слушает nginx.
+      # 5173 внутри контейнера не занят ничем — это порт dev-сервера.
+      - '${PROD_PORT}:80'
     networks:
       - autosender_comments_comment_network
     env_file:
