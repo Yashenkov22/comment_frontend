@@ -1,0 +1,35 @@
+.line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.prefix {
+  color: var(--t3);
+}
+
+.num {
+  width: 76px;
+  flex: 0 0 auto;
+}
+
+/* Обёртка, а не className на Select: тот попадает на сам <select>,
+   где уже стоит width: 100%, и исход зависел бы от порядка стилей. */
+.unit {
+  width: 78px;
+  flex: 0 0 auto;
+}
+
+.err {
+  color: var(--red);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.note {
+  color: var(--t4);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
