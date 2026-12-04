@@ -64,7 +64,9 @@
 .head,
 .row {
   display: grid;
-  grid-template-columns: 54px 1fr 54px 10px;
+  /* Имя и ник делят свободное место пополам. minmax(0, …), а не 1fr:
+     иначе колонка не даёт себя сжать уже содержимого и ellipsis не срабатывает. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 54px 10px;
   gap: 8px;
   align-items: center;
   padding: 0 12px;
@@ -130,13 +132,13 @@
   opacity: 0.55;
 }
 
-.id {
+.name {
   font-weight: 700;
   color: var(--t);
-  letter-spacing: 0.04em;
   font-size: 11.5px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .handle {
   color: var(--t2);

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import s from './AccountList.module.css'
 import { cx } from '@/lib/cx'
 import { Button, Card, GroupDot, Hint, Input, Segmented, StatusDot } from '@/components/ui'
-import { displayName, highlight, isArchived } from './filter'
+import { highlight, isArchived } from './filter'
 import type { FilterState, ListFilter, ListSort } from './filter'
 import { dayMonth } from '@/lib/format'
 import type { DotTone } from '@/components/ui'
@@ -136,7 +136,7 @@ export function AccountList({
       </div>
 
       <div className={s.head}>
-        {sortButton('id', 'ID')}
+        {sortButton('name', 'Имя')}
         {sortButton('handle', 'Аккаунт')}
         {sortButton('keys', 'Ключи 7д', true)}
         <span />
@@ -156,16 +156,15 @@ export function AccountList({
               className={cx(s.row, a.id === selectedId && s.on, archived && s.arc)}
               onClick={() => onSelect(a.id)}
             >
-              {/* Без Marked: поиск больше не смотрит на ID, и подсветить здесь
-                  было бы нечего — совпадение всегда в имени или нике. */}
-              <span className={s.id}>{a.id}</span>
+              {/* Без подстановки ника: он стоит в следующей колонке, и две
+                  одинаковые клетки рядом только мешали бы читать строку. */}
+              <span className={s.name}>
+                {a.viewName ? <Marked text={a.viewName} query={state.query} /> : '—'}
+              </span>
               <span className={s.handle}>
                 <GroupDot color={group?.color ?? 'var(--t4)'} />
-                {/* view_name, а без него — ник. Ник тогда не виден, поэтому
-                    уводим его в title: поиск находит и по нику, и без подсказки
-                    строка найдётся без видимой причины. */}
-                <span className={s.nick} title={a.viewName ? a.handle : undefined}>
-                  <Marked text={displayName(a)} query={state.query} />
+                <span className={s.nick}>
+                  <Marked text={a.handle} query={state.query} />
                 </span>
               </span>
               <span className={s.keys}>

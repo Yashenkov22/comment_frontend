@@ -1,7 +1,7 @@
 import type { Account } from '@/types'
 
 export type ListFilter = 'all' | 'bad' | 'arch'
-export type ListSort = 'handle' | 'id' | 'keys'
+export type ListSort = 'name' | 'handle' | 'keys'
 
 export const isArchived = (a: Account): boolean => a.archivedAt !== null
 /** Проблема подключения: протухший токен или ошибка. Архив сюда не входит. */
@@ -10,14 +10,15 @@ export const isProblem = (a: Account): boolean => !isArchived(a) && a.status !==
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^@/, '')
 
 /**
- * Чем аккаунт называется: view_name, а если его нет — ник. Одно место на всё:
- * строка списка, поиск и сортировка должны совпадать, иначе список выглядит
- * неотсортированным: порядок по никам при видимых именах читается как случайный.
+ * Чем аккаунт называется для поиска и сортировки: view_name, а без него — ник.
+ * В строке списка подстановки нет: ник там свою колонку и так занимает, и дублировать
+ * его в колонке имени незачем. А вот сортировке подстановка нужна: иначе аккаунты
+ * без имени сбились бы в одну неупорядоченную кучу.
  */
 export const displayName = (a: Account): string => a.viewName ?? a.handle
 
 /**
- * По каким полям ищем. В списке — имя и ник; ID там больше не участвует.
+ * По каким полям ищем. В списке — имя и ник; ID там не участвует.
  * Быстрый переход (Ctrl+K) передаёт withId: там поиск по ID — главный
  * приём, и одна функция на два места держит правила совпадения в одном месте.
  */
@@ -41,11 +42,10 @@ export function rank(a: Account, query: string, withId = false): number {
   )
 }
 
-// Сортируем по тому, что видно в строке, а не по нику под ним.
-// Значение 'handle' у кнопки оставлено: оно уходит в адрес страницы.
 const byName = (a: Account, b: Account) =>
   displayName(a).localeCompare(displayName(b), 'en', { numeric: true })
-const byId = (a: Account, b: Account) => a.id.localeCompare(b.id, 'en', { numeric: true })
+const byHandle = (a: Account, b: Account) =>
+  a.handle.localeCompare(b.handle, 'en', { numeric: true })
 const byKeys = (a: Account, b: Account) => (b.keys7d ?? 0) - (a.keys7d ?? 0)
 
 export interface FilterState {
@@ -67,10 +67,10 @@ export function selectAccounts(accounts: Account[], state: FilterState): Account
   if (query.trim()) {
     return list
       .filter((a) => matches(a, query))
-      .sort((a, b) => rank(a, query) - rank(b, query) || byName(a, b))
+      .sort((a, b) => rank(a, query) - rank(b, query) || byHandle(a, b))
   }
 
-  const compare = sort === 'keys' ? byKeys : sort === 'id' ? byId : byName
+  const compare = sort === 'keys' ? byKeys : sort === 'name' ? byName : byHandle
   return [...list].sort(compare)
 }
 
