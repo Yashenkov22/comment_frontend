@@ -24,6 +24,8 @@ import type {
   Overview,
   OverviewAccountRow,
   OverviewGroupRow,
+  PollInterval,
+  PollUnit,
   Session,
   User,
 } from '@/types'
@@ -244,6 +246,9 @@ export const mockApi: Api = {
         setup.profileId = patch.profileId
       }
       if (patch.folderId !== undefined) setup.folderId = patch.folderId
+
+      if (patch.threadsPoll !== undefined) setup.threadsPoll = normalizePoll(patch.threadsPoll)
+      if (patch.commentsPoll !== undefined) setup.commentsPoll = normalizePoll(patch.commentsPoll)
 
       return detailsOf(account)
     },
@@ -587,7 +592,29 @@ interface MockSetup {
   createdAt: string | null
   folderId: string | null
   profileId: string | null
+  threadsPoll: PollInterval
+  commentsPoll: PollInterval
+  threadsPolledAt: string | null
+  commentsPolledAt: string | null
 }
+
+const UNIT_MINUTES: Record<PollUnit, number> = { minutes: 1, hours: 60, days: 1440 }
+
+/**
+ * Повторяем поведение бэкенда: интервал хранится длительностью и отдаётся
+ * в самой крупной единице, на которую делится нацело. Без этого на моках
+ * не увидеть самого заметного для формы эффекта: отправил 120 минут — вернулось 2 часа.
+ */
+function normalizePoll(p: PollInterval): PollInterval {
+  const minutes = Math.max(1, Math.round(p.every)) * UNIT_MINUTES[p.unit]
+  if (minutes % UNIT_MINUTES.days === 0) return { every: minutes / UNIT_MINUTES.days, unit: 'days' }
+  if (minutes % UNIT_MINUTES.hours === 0)
+    return { every: minutes / UNIT_MINUTES.hours, unit: 'hours' }
+  return { every: minutes, unit: 'minutes' }
+}
+
+const minutesAgo = (minutes: number): string =>
+  new Date(Date.now() - minutes * 60_000).toISOString()
 
 const setups = new Map<string, MockSetup>()
 
@@ -603,6 +630,11 @@ function setupOf(accountId: string): MockSetup {
       createdAt: index % 5 === 0 ? null : dayIso(20 + (index % 40)),
       folderId: profile?.folderId ?? null,
       profileId: profile?.id ?? null,
+      threadsPoll: { every: 10, unit: 'minutes' },
+      commentsPoll: { every: 15, unit: 'minutes' },
+      // У каждого третьего опрос ещё не запускался — видно, как выглядит null.
+      threadsPolledAt: index % 3 === 0 ? null : minutesAgo(2 + (index % 9)),
+      commentsPolledAt: index % 4 === 0 ? null : minutesAgo(1 + (index % 14)),
     }
     setups.set(accountId, setup)
   }

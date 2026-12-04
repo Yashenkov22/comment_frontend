@@ -5,6 +5,8 @@ import type {
   AccountStatus,
   DailyRow,
   KeyStatsRow,
+  PollInterval,
+  PollUnit,
 } from '@/types'
 import { groupKey, toMetrics } from './overview'
 import type { ApiMetrics } from './overview'
@@ -98,12 +100,39 @@ export function toAccountStats(dto: ApiAccountStats): AccountStats {
 }
 
 /** Ответ GET /api/accounts/{id}: строка списка плюс поля «Подключения». */
+export interface ApiPoll {
+  every: number
+  unit: string
+}
+
 export interface ApiAccountDetails extends ApiAccountListItem {
   is_active: boolean
   /** У старых и залитых вручную аккаунтов даты нет. */
   created_at?: string | null
   folder_id?: string | null
   profile_id?: string | null
+  threads_poll?: ApiPoll | null
+  comments_poll?: ApiPoll | null
+  threads_polled_at?: string | null
+  comments_polled_at?: string | null
+}
+
+const POLL_UNITS: PollUnit[] = ['minutes', 'hours', 'days']
+
+/**
+ * Дефолты те же, что в базе: чаты — 10 минут, комментарии — 15.
+ * Нужны не для красоты: поле может не доехать со старой версии бэкенда,
+ * и форма не должна из-за этого падать на чтении undefined.
+ */
+export const DEFAULT_THREADS_POLL: PollInterval = { every: 10, unit: 'minutes' }
+export const DEFAULT_COMMENTS_POLL: PollInterval = { every: 15, unit: 'minutes' }
+
+function toPoll(dto: ApiPoll | null | undefined, fallback: PollInterval): PollInterval {
+  if (!dto) return fallback
+  const unit = POLL_UNITS.includes(dto.unit as PollUnit) ? (dto.unit as PollUnit) : fallback.unit
+  // Нецелое или нулевое значение сломало бы и поле ввода, и расчёт следующего запуска.
+  const every = Number.isFinite(dto.every) ? Math.max(1, Math.round(dto.every)) : fallback.every
+  return { every, unit }
 }
 
 export function toAccountDetails(a: ApiAccountDetails): AccountDetails {
@@ -113,5 +142,9 @@ export function toAccountDetails(a: ApiAccountDetails): AccountDetails {
     createdAt: a.created_at ?? null,
     folderId: a.folder_id ?? null,
     profileId: a.profile_id ?? null,
+    threadsPoll: toPoll(a.threads_poll, DEFAULT_THREADS_POLL),
+    commentsPoll: toPoll(a.comments_poll, DEFAULT_COMMENTS_POLL),
+    threadsPolledAt: a.threads_polled_at ?? null,
+    commentsPolledAt: a.comments_polled_at ?? null,
   }
 }

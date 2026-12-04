@@ -219,6 +219,8 @@ export const httpApi: Api = {
       }
       if (patch.folderId !== undefined) body.folder_id = patch.folderId
       if (patch.profileId !== undefined) body.profile_id = patch.profileId
+      if (patch.threadsPoll !== undefined) body.threads_poll = patch.threadsPoll
+      if (patch.commentsPoll !== undefined) body.comments_poll = patch.commentsPoll
 
       return toAccountDetails(
         await request<ApiAccountDetails>(`/accounts/${encodeURIComponent(accountId)}`, {

@@ -21,6 +21,14 @@ export const dayMonth = (iso: string): string => {
 
 export const weekday = (iso: string): string => WEEKDAYS[new Date(iso).getDay()] ?? ''
 
+/** «4 дек 10:20». Пустая строка, если дата не разборалась. */
+export function dayMonthTime(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+  return `${dayMonth(iso)} ${time}`
+}
+
 export const PERIOD_LABEL: Record<number, string> = {
   1: 'суткам',
   7: '7 дням',

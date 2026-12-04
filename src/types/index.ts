@@ -229,6 +229,20 @@ export interface VisionProfile {
 }
 
 /** Карточка аккаунта на подвкладке «Подключение». */
+export type PollUnit = 'minutes' | 'hours' | 'days'
+
+/**
+ * Как часто бэкенд ходит за новыми данными. Бэкенд хранит длительность
+ * и отдаёт её в самой крупной единице, на которую делится нацело, поэтому
+ * ответ может не совпасть с отправленным: 120 минут вернутся как 2 часа.
+ * В форме показываем именно то, что пришло в ответе.
+ */
+export interface PollInterval {
+  /** Не меньше 1. */
+  every: number
+  unit: PollUnit
+}
+
 export interface AccountDetails extends Account {
   /** Опрос аккаунта воркерами. Это не тумблер «бот отвечает», только показ. */
   isActive: boolean
@@ -236,6 +250,13 @@ export interface AccountDetails extends Account {
   createdAt: string | null
   folderId: string | null
   profileId: string | null
+  /** Как часто парсить чаты (директ). */
+  threadsPoll: PollInterval
+  /** Как часто парсить комментарии (уведомления). */
+  commentsPoll: PollInterval
+  /** Когда парсинг чатов запускался в последний раз. null — ещё ни разу. */
+  threadsPolledAt: string | null
+  commentsPolledAt: string | null
 }
 
 /** Что можно поменять на «Подключении». Шлём только изменённое. */
@@ -245,6 +266,8 @@ export interface AccountPatch {
   groupId?: string
   folderId?: string
   profileId?: string
+  threadsPoll?: PollInterval
+  commentsPoll?: PollInterval
 }
 
 export interface CreateAccountInput {

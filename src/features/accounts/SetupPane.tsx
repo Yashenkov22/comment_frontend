@@ -16,9 +16,12 @@ import {
 import { useRequest } from '@/lib/useRequest'
 import { api, errorText } from '@/api'
 import { dayMonth } from '@/lib/format'
-import type { AccountDetails, AccountPatch, GroupOption } from '@/types'
+import type { AccountDetails, AccountPatch, GroupOption, PollInterval } from '@/types'
+import { PollField } from './PollField'
 
 const NO_GROUP = 'none'
+
+type PollKind = 'threads' | 'comments'
 
 function formatDate(iso: string | null): string | null {
   if (!iso) return null
@@ -77,6 +80,35 @@ export function SetupPane({ accountId, groups, onChanged }: SetupPaneProps) {
       }
     },
     [accountId, onChanged],
+  )
+
+  /**
+   * Периодичность сохраняется отдельно от save(): ошибку нужно показать у того из
+   * двух полей, которое её вызвало, а не общей плашкой наверху — иначе непонятно,
+   * к чатам она или к комментариям. onChanged() тут не нужен: в строке списка
+   * периодичности нет, перезапрашивать весь список незачем.
+   */
+  const [pollBusy, setPollBusy] = useState<PollKind | null>(null)
+  const [pollError, setPollError] = useState<{ kind: PollKind; text: string } | null>(null)
+
+  const savePoll = useCallback(
+    async (kind: PollKind, value: PollInterval) => {
+      setPollBusy(kind)
+      setPollError(null)
+      setActionError(null)
+      setBusy(true)
+      try {
+        const patch: AccountPatch =
+          kind === 'threads' ? { threadsPoll: value } : { commentsPoll: value }
+        setAccount(await api.accounts.update(accountId, patch))
+      } catch (e) {
+        setPollError({ kind, text: errorText(e) })
+      } finally {
+        setPollBusy(null)
+        setBusy(false)
+      }
+    },
+    [accountId],
   )
 
   const archive = useCallback(
@@ -319,6 +351,52 @@ export function SetupPane({ accountId, groups, onChanged }: SetupPaneProps) {
                 профиль воркеры подхватят со следующего цикла.
               </div>
             )}
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHead>
+            Периодичность опроса
+            <Hint text="Как часто бэкенд ходит в этот аккаунт за новыми данными. У каждого аккаунта свои значения. Новый интервал действует сразу." />
+          </CardHead>
+          <CardBody>
+            <div className={s.rows}>
+              <div className={`${s.row} ${s.stacked}`}>
+                <span className={s.label}>
+                  Парсинг чатов
+                  <Hint text="Сообщения в директе." />
+                </span>
+                <PollField
+                  value={account.threadsPoll}
+                  polledAt={account.threadsPolledAt}
+                  busy={pollBusy === 'threads'}
+                  disabled={busy}
+                  error={pollError?.kind === 'threads' ? pollError.text : undefined}
+                  onSave={(next) => void savePoll('threads', next)}
+                />
+              </div>
+
+              <div className={`${s.row} ${s.stacked}`}>
+                <span className={s.label}>
+                  Парсинг комментариев
+                  <Hint text="Уведомления о новых комментариях под постами." />
+                </span>
+                <PollField
+                  value={account.commentsPoll}
+                  polledAt={account.commentsPolledAt}
+                  busy={pollBusy === 'comments'}
+                  disabled={busy}
+                  error={pollError?.kind === 'comments' ? pollError.text : undefined}
+                  onSave={(next) => void savePoll('comments', next)}
+                />
+              </div>
+            </div>
+
+            <div className={s.hintText}>
+              Частый опрос даёт более быстрые ответы бота, но и больше запросов к Instagram
+              с одного аккаунта. Бэкенд хранит интервал длительностью, поэтому 120 мин
+              вернутся как 2 ч — это то же самое значение, а не потерянная правка.
+            </div>
           </CardBody>
         </Card>
       </div>
