@@ -9,20 +9,32 @@ export const isProblem = (a: Account): boolean => !isArchived(a) && a.status !==
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^@/, '')
 
-export const matches = (a: Account, query: string): boolean => {
+/** Имя для поиска: view_name, а если его нет — ник, как и в шапке аккаунта. */
+const name = (a: Account): string => a.viewName ?? a.handle
+
+/**
+ * По каким полям ищем. В списке — имя и ник; ID там больше не участвует.
+ * Быстрый переход (Ctrl+K) передаёт withId: там поиск по ID — главный
+ * приём, и одна функция на два места держит правила совпадения в одном месте.
+ */
+const fields = (a: Account, withId: boolean): string[] =>
+  withId ? [a.id, name(a), a.handle] : [name(a), a.handle]
+
+export const matches = (a: Account, query: string, withId = false): boolean => {
   const q = norm(query)
   if (!q) return true
-  return a.id.toLowerCase().includes(q) || a.handle.toLowerCase().includes(q)
+  return fields(a, withId).some((f) => f.toLowerCase().includes(q))
 }
 
-/** Точное совпадение по ID важнее, чем вхождение в ник. */
-export function rank(a: Account, query: string): number {
+/** Точное совпадение важнее начала строки, а то — важнее вхождения в середине. */
+export function rank(a: Account, query: string, withId = false): number {
   const q = norm(query)
-  const id = a.id.toLowerCase()
-  if (id === q) return 0
-  if (id.startsWith(q)) return 1
-  if (id.includes(q)) return 2
-  return 3
+  return Math.min(
+    ...fields(a, withId).map((f) => {
+      const v = f.toLowerCase()
+      return v === q ? 0 : v.startsWith(q) ? 1 : v.includes(q) ? 2 : 3
+    }),
+  )
 }
 
 const byHandle = (a: Account, b: Account) =>
@@ -56,7 +68,7 @@ export function selectAccounts(accounts: Account[], state: FilterState): Account
   return [...list].sort(compare)
 }
 
-/** Подсветка найденного куска в ID и нике. */
+/** Подсветка найденного куска в имени и нике. */
 export function highlight(text: string, query: string): [string, string, string] {
   const q = norm(query)
   const i = q ? text.toLowerCase().indexOf(q) : -1

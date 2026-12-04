@@ -37,7 +37,10 @@ export function QuickJump({
   const results = useMemo(() => {
     const q = query.trim()
     const list = q
-      ? accounts.filter((a) => matches(a, q)).sort((a, b) => rank(a, q) - rank(b, q))
+      ? accounts
+          // withId: здесь, в отличие от списка, поиск по ID нужен — это весь смысл Ctrl+K
+          .filter((a) => matches(a, q, true))
+          .sort((a, b) => rank(a, q, true) - rank(b, q, true))
       : accounts
     return list.slice(0, LIMIT)
   }, [accounts, query])

@@ -98,7 +98,7 @@ export function AccountList({
         <div className={s.search}>
           <Input
             value={state.query}
-            placeholder="ID или @ник"
+            placeholder="Имя или @ник"
             aria-label="Поиск аккаунта"
             onChange={(e) => onChange({ query: e.target.value })}
           />
@@ -156,9 +156,9 @@ export function AccountList({
               className={cx(s.row, a.id === selectedId && s.on, archived && s.arc)}
               onClick={() => onSelect(a.id)}
             >
-              <span className={s.id}>
-                <Marked text={a.id} query={state.query} />
-              </span>
+              {/* Без Marked: поиск больше не смотрит на ID, и подсветить здесь
+                  было бы нечего — совпадение всегда в имени или нике. */}
+              <span className={s.id}>{a.id}</span>
               <span className={s.handle}>
                 <GroupDot color={group?.color ?? 'var(--t4)'} />
                 <span className={s.nick}>
