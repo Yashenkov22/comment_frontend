@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import s from './AccountList.module.css'
 import { cx } from '@/lib/cx'
 import { Button, Card, GroupDot, Hint, Input, Segmented, StatusDot } from '@/components/ui'
-import { highlight, isArchived } from './filter'
+import { displayName, highlight, isArchived } from './filter'
 import type { FilterState, ListFilter, ListSort } from './filter'
 import { dayMonth } from '@/lib/format'
 import type { DotTone } from '@/components/ui'
@@ -161,8 +161,11 @@ export function AccountList({
               <span className={s.id}>{a.id}</span>
               <span className={s.handle}>
                 <GroupDot color={group?.color ?? 'var(--t4)'} />
-                <span className={s.nick}>
-                  <Marked text={a.handle} query={state.query} />
+                {/* view_name, а без него — ник. Ник тогда не виден, поэтому
+                    уводим его в title: поиск находит и по нику, и без подсказки
+                    строка найдётся без видимой причины. */}
+                <span className={s.nick} title={a.viewName ? a.handle : undefined}>
+                  <Marked text={displayName(a)} query={state.query} />
                 </span>
               </span>
               <span className={s.keys}>

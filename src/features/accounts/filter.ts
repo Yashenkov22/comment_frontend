@@ -9,8 +9,12 @@ export const isProblem = (a: Account): boolean => !isArchived(a) && a.status !==
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^@/, '')
 
-/** Имя для поиска: view_name, а если его нет — ник, как и в шапке аккаунта. */
-const name = (a: Account): string => a.viewName ?? a.handle
+/**
+ * Чем аккаунт называется: view_name, а если его нет — ник. Одно место на всё:
+ * строка списка, поиск и сортировка должны совпадать, иначе список выглядит
+ * неотсортированным: порядок по никам при видимых именах читается как случайный.
+ */
+export const displayName = (a: Account): string => a.viewName ?? a.handle
 
 /**
  * По каким полям ищем. В списке — имя и ник; ID там больше не участвует.
@@ -18,7 +22,7 @@ const name = (a: Account): string => a.viewName ?? a.handle
  * приём, и одна функция на два места держит правила совпадения в одном месте.
  */
 const fields = (a: Account, withId: boolean): string[] =>
-  withId ? [a.id, name(a), a.handle] : [name(a), a.handle]
+  withId ? [a.id, displayName(a), a.handle] : [displayName(a), a.handle]
 
 export const matches = (a: Account, query: string, withId = false): boolean => {
   const q = norm(query)
@@ -37,8 +41,10 @@ export function rank(a: Account, query: string, withId = false): number {
   )
 }
 
-const byHandle = (a: Account, b: Account) =>
-  a.handle.localeCompare(b.handle, 'en', { numeric: true })
+// Сортируем по тому, что видно в строке, а не по нику под ним.
+// Значение 'handle' у кнопки оставлено: оно уходит в адрес страницы.
+const byName = (a: Account, b: Account) =>
+  displayName(a).localeCompare(displayName(b), 'en', { numeric: true })
 const byId = (a: Account, b: Account) => a.id.localeCompare(b.id, 'en', { numeric: true })
 const byKeys = (a: Account, b: Account) => (b.keys7d ?? 0) - (a.keys7d ?? 0)
 
@@ -61,10 +67,10 @@ export function selectAccounts(accounts: Account[], state: FilterState): Account
   if (query.trim()) {
     return list
       .filter((a) => matches(a, query))
-      .sort((a, b) => rank(a, query) - rank(b, query) || byHandle(a, b))
+      .sort((a, b) => rank(a, query) - rank(b, query) || byName(a, b))
   }
 
-  const compare = sort === 'keys' ? byKeys : sort === 'id' ? byId : byHandle
+  const compare = sort === 'keys' ? byKeys : sort === 'id' ? byId : byName
   return [...list].sort(compare)
 }
 
