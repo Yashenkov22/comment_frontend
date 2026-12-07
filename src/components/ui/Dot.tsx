@@ -1,7 +1,7 @@
 import s from './Dot.module.css'
 import { cx } from '@/lib/cx'
 
-export type DotTone = 'ok' | 'warning' | 'error' | 'archived'
+export type DotTone = 'ok' | 'warning' | 'error' | 'archived' | 'disabled'
 
 export function StatusDot({
   tone,

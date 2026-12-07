@@ -249,6 +249,15 @@ export const mockApi: Api = {
 
       if (patch.threadsPoll !== undefined) setup.threadsPoll = normalizePoll(patch.threadsPoll)
       if (patch.commentsPoll !== undefined) setup.commentsPoll = normalizePoll(patch.commentsPoll)
+      if (patch.isActive !== undefined) {
+        setup.isActive = patch.isActive
+        // Так описано поведение бэкенда: вместе с флагом меняется и status.
+        // Включение ставит ровно 'ok' и тем самым стирает прежние 'warning' и
+        // 'error': аккаунт с протухшей сессией покажет зелёное «Работает» до
+        // следующего опроса воркерами. Это осознанное решение, а не недосмотр:
+        // править здесь нечего, логика живёт на бэкенде.
+        account.status = patch.isActive ? 'ok' : 'disable'
+      }
 
       return detailsOf(account)
     },

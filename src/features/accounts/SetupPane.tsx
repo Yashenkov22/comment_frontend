@@ -33,15 +33,20 @@ function formatDate(iso: string | null): string | null {
 export interface SetupPaneProps {
   accountId: string
   groups: GroupOption[]
+  /**
+   * Карточку поменяли снаружи — например тумблером опроса в шапке.
+   * Смена значения заставляет перечитать: is_active виден в обоих местах.
+   */
+  refreshKey?: number
   /** Список аккаунтов изменился — обновить его в приложении. */
   onChanged: () => void
 }
 
 /** Подвкладка «Подключение»: кто этот аккаунт и через какой профиль работает. */
-export function SetupPane({ accountId, groups, onChanged }: SetupPaneProps) {
+export function SetupPane({ accountId, groups, refreshKey, onChanged }: SetupPaneProps) {
   const { data, loading, error, reload } = useRequest(
     () => api.accounts.details(accountId),
-    [accountId],
+    [accountId, refreshKey],
   )
 
   const [account, setAccount] = useState<AccountDetails | null>(null)
@@ -203,7 +208,7 @@ export function SetupPane({ accountId, groups, onChanged }: SetupPaneProps) {
               <div className={s.row}>
                 <span className={s.label}>
                   Опрос воркерами
-                  <Hint text="Старый флаг: ходят ли воркеры в этот аккаунт за перепиской. Это не тумблер «бот отвечает» в шапке — тот живёт на воронке." />
+                  <Hint text="Ходит ли бэкенд в этот аккаунт по расписанию. Меняется тумблером в шапке карточки, рядом с «В архив»." />
                 </span>
                 <span>
                   {account.isActive ? (

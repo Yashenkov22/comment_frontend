@@ -4,8 +4,13 @@ export type ListFilter = 'all' | 'bad' | 'arch'
 export type ListSort = 'name' | 'handle' | 'keys'
 
 export const isArchived = (a: Account): boolean => a.archivedAt !== null
-/** Проблема подключения: протухший токен или ошибка. Архив сюда не входит. */
-export const isProblem = (a: Account): boolean => !isArchived(a) && a.status !== 'ok'
+/**
+ * Проблема подключения: протухший токен или ошибка. Архив сюда не входит,
+ * и 'disable' тоже: опрос выключили сознательно, починить здесь нечего.
+ * Иначе каждое выключение набивало бы счётчик «Проблем» и обесценило его.
+ */
+export const isProblem = (a: Account): boolean =>
+  !isArchived(a) && a.status !== 'ok' && a.status !== 'disable'
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^@/, '')
 

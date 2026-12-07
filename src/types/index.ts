@@ -4,7 +4,11 @@
  * ===================================================================== */
 
 /** Состояние подключения аккаунта — accounts.status в базе. */
-export type AccountStatus = 'ok' | 'warning' | 'error'
+/**
+ * Состояние подключения из accounts.status. 'disable' — опрос выключен руками,
+ * то есть не поломка: в фильтр «Проблемы» такие аккаунты не попадают.
+ */
+export type AccountStatus = 'ok' | 'warning' | 'error' | 'disable'
 
 export interface User {
   id: string
@@ -268,6 +272,8 @@ export interface AccountPatch {
   profileId?: string
   threadsPoll?: PollInterval
   commentsPoll?: PollInterval
+  /** Плановый опрос аккаунта. Это не botActive: тот на своей ручке и в воронке. */
+  isActive?: boolean
 }
 
 export interface CreateAccountInput {

@@ -7,7 +7,7 @@ import { highlight, isArchived } from './filter'
 import type { FilterState, ListFilter, ListSort } from './filter'
 import { dayMonth } from '@/lib/format'
 import type { DotTone } from '@/components/ui'
-import type { Account, GroupOption } from '@/types'
+import type { Account, AccountStatus, GroupOption } from '@/types'
 
 export interface AccountListProps {
   /** Уже отфильтрованные и отсортированные аккаунты. */
@@ -29,6 +29,15 @@ const STATUS_TITLE: Record<DotTone, string> = {
   warning: 'скоро сломается: сессия или прокси',
   error: 'не работает',
   archived: 'архив',
+  disabled: 'опрос выключен',
+}
+
+/** На какую точку ложится статус с бэкенда. */
+const STATUS_DOT: Record<AccountStatus, DotTone> = {
+  ok: 'ok',
+  warning: 'warning',
+  error: 'error',
+  disable: 'disabled',
 }
 
 const FILTERS = (problems: number) => [
@@ -44,8 +53,9 @@ const FILTERS = (problems: number) => [
   { value: 'arch' as ListFilter, label: 'Архив' },
 ]
 
-const tone = (a: Account): DotTone =>
-  isArchived(a) ? 'archived' : (a.status as DotTone)
+// Архив важнее статуса: у архивного аккаунта status может быть любой,
+// но в списке он именно архивный.
+const tone = (a: Account): DotTone => (isArchived(a) ? 'archived' : STATUS_DOT[a.status])
 
 function Marked({ text, query }: { text: string; query: string }) {
   const [before, hit, after] = highlight(text, query)

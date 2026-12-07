@@ -51,7 +51,7 @@ export interface ApiAccountStats {
   daily: ApiStatsDay[]
 }
 
-const STATUSES: AccountStatus[] = ['ok', 'warning', 'error']
+const STATUSES: AccountStatus[] = ['ok', 'warning', 'error', 'disable']
 
 /** Неизвестный статус не должен ронять список — считаем его рабочим. */
 function toStatus(value: string): AccountStatus {

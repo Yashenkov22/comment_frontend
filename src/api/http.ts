@@ -195,6 +195,11 @@ export const httpApi: Api = {
       )
     },
 
+    /**
+     * Тумблер «бот отвечает» (funnels.is_active). Из интерфейса сейчас не вызывается:
+     * тумблер в шапке переведён на accounts.is_active. Ручка оставлена:
+     * это другой флаг, и только он отменяет ответы, уже стоящие в очереди.
+     */
     async setBot(accountId, active): Promise<Account> {
       return toAccount(
         await request<ApiAccountListItem>(
@@ -221,6 +226,7 @@ export const httpApi: Api = {
       if (patch.profileId !== undefined) body.profile_id = patch.profileId
       if (patch.threadsPoll !== undefined) body.threads_poll = patch.threadsPoll
       if (patch.commentsPoll !== undefined) body.comments_poll = patch.commentsPoll
+      if (patch.isActive !== undefined) body.is_active = patch.isActive
 
       return toAccountDetails(
         await request<ApiAccountDetails>(`/accounts/${encodeURIComponent(accountId)}`, {

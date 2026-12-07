@@ -15,6 +15,7 @@ import { SetupPane } from '@/features/accounts/SetupPane'
 import { isProblem, selectAccounts } from '@/features/accounts/filter'
 import type { FilterState } from '@/features/accounts/filter'
 import { useAppMeta } from '@/app/useAppMeta'
+import { useRequest } from '@/lib/useRequest'
 import { api, errorText } from '@/api'
 import type { PeriodDays } from '@/types'
 
@@ -44,6 +45,22 @@ export default function AccountsPage() {
   const selectedId = params.get('id')
   const visible = useMemo(() => selectAccounts(accounts, state), [accounts, state])
   const selected = accounts.find((a) => a.id === selectedId) ?? null
+
+  /**
+   * Карточка выбранного аккаунта нужна шапке ради is_active: в строке
+   * списка (GET /api/accounts) этого поля нет, оно только в GET /api/accounts/{id}.
+   *
+   * cardVersion бампается с двух сторон — и тумблером здесь, и правками в
+   * «Подключении», — и входит в deps обоих запросов. Одно и то же поле
+   * видно в двух местах одного экрана, и рассинхрон здесь хуже лишнего GET.
+   */
+  const [cardVersion, setCardVersion] = useState(0)
+  const refreshCard = useCallback(() => setCardVersion((v) => v + 1), [])
+
+  const card = useRequest(
+    () => (selectedId ? api.accounts.details(selectedId) : Promise.resolve(null)),
+    [selectedId, cardVersion],
+  )
 
   /** Выбор живёт в адресе: ссылка с «Обзора» и перезагрузка сохраняют аккаунт. */
   const select = useCallback(
@@ -117,7 +134,11 @@ export default function AccountsPage() {
     return () => document.removeEventListener('keydown', onKey)
   }, [step])
 
-  /** Архивация и тумблер меняют данные на сервере — перечитываем список. */
+  /**
+   * Архивация и тумблер меняют данные на сервере. Перечитываем и список, и
+   * карточку: archived_at живёт в строке списка, is_active — только в карточке,
+   * а разбирать здесь, кто из двух вызвал действие, не стоит одного лишнего GET.
+   */
   const runAction = useCallback(
     async (action: () => Promise<unknown>) => {
       setBusy(true)
@@ -125,13 +146,14 @@ export default function AccountsPage() {
       try {
         await action()
         reload()
+        refreshCard()
       } catch (e) {
         setActionError(errorText(e))
       } finally {
         setBusy(false)
       }
     },
-    [reload],
+    [reload, refreshCard],
   )
 
   const activeCount = accounts.filter((a) => a.archivedAt === null).length
@@ -178,12 +200,17 @@ export default function AccountsPage() {
                 onArchive={(archived) =>
                   void runAction(() => api.accounts.setArchived(selected.id, archived))
                 }
-                onBot={(active) => void runAction(() => api.accounts.setBot(selected.id, active))}
+                isActive={card.data?.isActive ?? null}
+                onActive={(active) =>
+                  void runAction(() => api.accounts.update(selected.id, { isActive: active }))
+                }
               />
 
-              {actionError && (
+              {/* Ошибка загрузки карточки тоже сюда: без неё тумблер опроса остаётся
+                  заблокированным и выглядит просто сломанным. */}
+              {(actionError ?? card.error) && (
                 <div className={s.actionError} role="alert">
-                  {actionError}
+                  {actionError ?? card.error}
                 </div>
               )}
 
@@ -211,7 +238,15 @@ export default function AccountsPage() {
               {tab === 'dm' && <DmFunnelPane accountId={selected.id} />}
 
               {tab === 'setup' && (
-                <SetupPane accountId={selected.id} groups={groups} onChanged={reload} />
+                <SetupPane
+                  accountId={selected.id}
+                  groups={groups}
+                  refreshKey={cardVersion}
+                  onChanged={() => {
+                    reload()
+                    refreshCard()
+                  }}
+                />
               )}
             </>
           )}
